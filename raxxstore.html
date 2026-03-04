@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAXXSTORE — Premium Game Account Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-cyan: #00f5ff;
+    --neon-pink: #ff006e;
+    --neon-gold: #ffd700;
+    --neon-green: #39ff14;
+    --dark-bg: #020408;
+    --dark-card: #080d14;
+    --dark-panel: #0a1220;
+    --border-glow: rgba(0, 245, 255, 0.3);
+    --text-main: #e8f4ff;
+    --text-dim: #6a8ca8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark-bg);
+    color: var(--text-main);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--neon-cyan);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--neon-cyan);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* Grid BG */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(2,4,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glow);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    position: relative;
+  }
+  .nav-logo span {
+    color: var(--neon-gold);
+    -webkit-text-fill-color: var(--neon-gold);
+    filter: drop-shadow(0 0 8px var(--neon-gold));
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--neon-cyan);
+    transition: width 0.3s;
+    box-shadow: 0 0 8px var(--neon-cyan);
+  }
+  .nav-links a:hover { color: var(--neon-cyan); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 10px 24px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    cursor: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .nav-btn:hover {
+    background: var(--neon-cyan);
+    color: var(--dark-bg);
+    box-shadow: 0 0 30px var(--neon-cyan);
+  }
+
+  /* ===== HERO / BANNER ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  /* Animated background orbs */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 8s infinite ease-in-out;
+  }
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,245,255,0.15), transparent);
+    top: -100px; left: -100px;
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,0,110,0.12), transparent);
+    bottom: -50px; right: -50px;
+    animation-delay: -3s;
+  }
+  .hero-orb-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,215,0,0.1), transparent);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -5s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: scale(1) translate(0,0); }
+    33% { transform: scale(1.1) translate(30px, -20px); }
+    66% { transform: scale(0.9) translate(-20px, 30px); }
+  }
+
+  /* Scan lines effect */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,245,255,0.08);
+    border: 1px solid rgba(0,245,255,0.3);
+    padding: 8px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    margin-bottom: 28px;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    animation: fadeSlideDown 0.8s ease forwards;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-green);
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    animation: fadeSlideUp 0.8s ease 0.2s both;
+    position: relative;
+  }
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(0,245,255,0.5));
+    font-size: clamp(3.5rem, 9vw, 8rem);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin: 24px 0 40px;
+    font-weight: 500;
+    text-transform: uppercase;
+    animation: fadeSlideUp 0.8s ease 0.4s both;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeSlideUp 0.8s ease 0.6s both;
+  }
+
+  .btn-primary {
+    position: relative;
+    background: linear-gradient(135deg, var(--neon-cyan), #0080ff);
+    color: var(--dark-bg);
+    padding: 16px 40px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 40px var(--neon-cyan), 0 0 80px rgba(0,245,255,0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(255,0,110,0.6);
+    color: var(--neon-pink);
+    padding: 15px 38px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,0,110,0.15);
+    box-shadow: 0 0 40px rgba(255,0,110,0.5);
+    transform: translateY(-2px);
+  }
+
+  /* Hero Stats */
+  .hero-stats {
+    display: flex; gap: 60px; justify-content: center;
+    margin-top: 70px;
+    animation: fadeSlideUp 0.8s ease 0.8s both;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--neon-gold), #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 15px rgba(255,215,0,0.4));
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Floating game icons in hero */
+  .floating-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .float-icon {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    animation: floatAround 15s infinite linear;
+  }
+
+  @keyframes floatAround {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap {
+    background: rgba(0,245,255,0.06);
+    border-top: 1px solid var(--border-glow);
+    border-bottom: 1px solid var(--border-glow);
+    padding: 12px 0;
+    overflow: hidden;
+    position: relative; z-index: 2;
+  }
+  .ticker {
+    display: flex; gap: 80px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    display: flex; align-items: center; gap: 12px;
+    flex-shrink: 0;
+  }
+  .ticker-item::before {
+    content: '◆';
+    color: var(--neon-gold);
+    font-size: 0.6rem;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== SECTION STYLES ===== */
+  section {
+    padding: 100px 60px;
+    position: relative; z-index: 2;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  .section-title span {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-line {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    margin: 20px auto 0;
+    box-shadow: 0 0 20px var(--neon-cyan);
+  }
+
+  /* ===== PRODUCT CARDS ===== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(0,245,255,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,245,255,0.05) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,245,255,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0,245,255,0.1);
+  }
+  .product-card:hover::before { opacity: 1; }
+
+  .card-game-banner {
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-game-banner svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .card-icon {
+    font-size: 4rem;
+    position: relative; z-index: 2;
+    filter: drop-shadow(0 0 20px currentColor);
+  }
+  .card-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--neon-pink);
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    box-shadow: 0 0 20px rgba(255,0,110,0.6);
+  }
+  .card-badge.gold {
+    background: linear-gradient(135deg, var(--neon-gold), #ff8c00);
+    color: #000;
+    box-shadow: 0 0 20px rgba(255,215,0,0.6);
+  }
+  .card-badge.green {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 20px rgba(57,255,20,0.6);
+  }
+
+  .card-body {
+    padding: 20px 24px 24px;
+  }
+  .card-game-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-name {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .card-features {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 18px;
+  }
+  .feature-tag {
+    font-size: 0.7rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--neon-cyan);
+    background: rgba(0,245,255,0.08);
+    border: 1px solid rgba(0,245,255,0.2);
+    padding: 3px 10px;
+    letter-spacing: 1px;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 16px;
+  }
+  .card-price {
+    display: flex; flex-direction: column;
+  }
+  .price-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .price-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--neon-gold);
+    filter: drop-shadow(0 0 10px rgba(255,215,0,0.4));
+  }
+  .card-buy-btn {
+    background: linear-gradient(135deg, var(--neon-cyan), #0080ff);
+    color: var(--dark-bg);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    cursor: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .card-buy-btn:hover {
+    box-shadow: 0 0 25px var(--neon-cyan);
+    transform: scale(1.05);
+  }
+
+  /* ===== CATEGORY TABS ===== */
+  .category-tabs {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .cat-tab {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-dim);
+    padding: 10px 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .cat-tab.active, .cat-tab:hover {
+    background: rgba(0,245,255,0.1);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0,245,255,0.15);
+  }
+
+  /* ===== WHY US ===== */
+  .why-section {
+    background: var(--dark-panel);
+    border-top: 1px solid var(--border-glow);
+    border-bottom: 1px solid var(--border-glow);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .why-card {
+    text-align: center;
+    padding: 40px 24px;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .why-card:hover { transform: translateY(-6px); }
+  .why-icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 0 15px var(--neon-cyan));
+  }
+  .why-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .why-desc {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testi-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 28px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover {
+    border-color: rgba(0,245,255,0.3);
+  }
+  .testi-stars {
+    color: var(--neon-gold);
+    font-size: 1rem;
+    margin-bottom: 14px;
+    filter: drop-shadow(0 0 6px var(--neon-gold));
+  }
+  .testi-text {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: #000;
+    font-family: 'Orbitron', monospace;
+    flex-shrink: 0;
+  }
+  .author-info strong {
+    display: block;
+    font-size: 0.88rem;
+    font-family: 'Orbitron', monospace;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .author-info span {
+    font-size: 0.75rem;
+    color: var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* ===== HOW TO ORDER ===== */
+  .steps-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .steps-wrap::before {
+    content: '';
+    position: absolute; left: 32px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent);
+  }
+  .step {
+    display: flex; gap: 28px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .step-num {
+    width: 64px; height: 64px; flex-shrink: 0;
+    background: var(--dark-card);
+    border: 1px solid var(--neon-cyan);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0,245,255,0.2), inset 0 0 20px rgba(0,245,255,0.05);
+    position: relative; z-index: 1;
+  }
+  .step-content { padding-top: 12px; }
+  .step-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .step-desc {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ===== CTA BANNER ===== */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0,245,255,0.05) 0%, rgba(255,0,110,0.05) 100%);
+    border-top: 1px solid var(--border-glow);
+    border-bottom: 1px solid var(--border-glow);
+    text-align: center;
+    padding: 80px 60px;
+  }
+  .cta-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .cta-title span {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-sub {
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-bottom: 36px;
+    letter-spacing: 1px;
+  }
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    padding: 18px 48px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-decoration: none;
+    clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+    transition: all 0.3s;
+  }
+  .wa-btn:hover {
+    box-shadow: 0 0 50px rgba(37,211,102,0.5);
+    transform: translateY(-3px) scale(1.02);
+  }
+  .wa-icon {
+    font-size: 1.5rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 60px 30px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    position: relative; z-index: 2;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .footer-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 300px;
+  }
+  .footer-heading {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li {
+    margin-bottom: 10px;
+  }
+  .footer-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    transition: color 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-links a::before {
+    content: '›';
+    color: var(--neon-cyan);
+    font-size: 1rem;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+  .footer-copy span { color: var(--neon-cyan); }
+  .social-links {
+    display: flex; gap: 12px;
+  }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .social-link:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    background: rgba(0,245,255,0.1);
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { gap: 30px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { padding: 50px 24px 24px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .cta-section { padding: 60px 24px; }
+  }
+
+  /* Glitch animation for logo */
+  @keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); }
+    92% { transform: translate(-2px, 1px); filter: hue-rotate(10deg); }
+    94% { transform: translate(2px, -1px); }
+    96% { transform: translate(-1px, 2px); filter: hue-rotate(-10deg); }
+  }
+  .nav-logo:hover {
+    animation: glitch 0.5s;
+  }
+
+  /* WA float button */
+  .wa-float {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    z-index: 1000;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 0 30px rgba(37,211,102,0.4);
+    text-decoration: none;
+    animation: waPulse 2s infinite;
+    cursor: none;
+  }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 0 50px rgba(37,211,102,0.7); }
+  }
+
+  /* Notification toast */
+  .toast {
+    position: fixed;
+    top: 90px; right: 20px;
+    background: var(--dark-card);
+    border: 1px solid var(--neon-green);
+    padding: 14px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: var(--neon-green);
+    z-index: 2000;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    animation: toastSlide 3s forwards;
+    box-shadow: 0 0 30px rgba(57,255,20,0.2);
+  }
+  @keyframes toastSlide {
+    0% { transform: translateX(120%); opacity: 0; }
+    15% { transform: translateX(0); opacity: 1; }
+    80% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(120%); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WA Float -->
+<a href="https://wa.me/6282132560647" class="wa-float" title="Hubungi kami di WhatsApp">💬</a>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">RAXX<span>STORE</span></div>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#kenapa">Keunggulan</a></li>
+    <li><a href="#cara-order">Cara Order</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+  </ul>
+  <button class="nav-btn" onclick="showToast()">ORDER SEKARANG</button>
+</nav>
+
+<!-- HERO BANNER -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="floating-icons" id="floatingIcons"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🟢 TERPERCAYA • PENGIRIMAN CEPAT • GARANSI</div>
+
+    <h1 class="hero-title">
+      <span class="line1">PREMIUM</span>
+      <span class="line2">RAXXSTORE</span>
+    </h1>
+
+    <p class="hero-sub">Jual Beli Akun Game — Roblox · Mobile Legends · PUBG & More</p>
+
+    <div class="hero-buttons">
+      <a href="#produk" class="btn-primary">🎮 LIHAT PRODUK</a>
+      <a href="#cara-order" class="btn-secondary">📋 CARA ORDER</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2.4K+</div>
+        <div class="stat-label">Akun Terjual</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1.2K+</div>
+        <div class="stat-label">Pelanggan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">Kepuasan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item">ROBLOX FISH IT! PREMIUM</span>
+    <span class="ticker-item">MOBILE LEGENDS DIAMOND</span>
+    <span class="ticker-item">PUBG UC MURAH</span>
+    <span class="ticker-item">ROBLOX BLOX FRUITS</span>
+    <span class="ticker-item">GENSHIN IMPACT STARTER</span>
+    <span class="ticker-item">GARANSI 100%</span>
+    <span class="ticker-item">TRANSFER CEPAT</span>
+    <span class="ticker-item">HARGA TERBAIK</span>
+    <span class="ticker-item">ROBLOX FISH IT! PREMIUM</span>
+    <span class="ticker-item">MOBILE LEGENDS DIAMOND</span>
+    <span class="ticker-item">PUBG UC MURAH</span>
+    <span class="ticker-item">ROBLOX BLOX FRUITS</span>
+    <span class="ticker-item">GENSHIN IMPACT STARTER</span>
+    <span class="ticker-item">GARANSI 100%</span>
+    <span class="ticker-item">TRANSFER CEPAT</span>
+    <span class="ticker-item">HARGA TERBAIK</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="produk">
+  <div class="section-header reveal">
+    <div class="section-tag">// KATALOG PRODUK</div>
+    <h2 class="section-title">PILIH <span>GAME</span> FAVORITMU</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="category-tabs reveal">
+    <button class="cat-tab active">🎮 Semua</button>
+    <button class="cat-tab">🟥 Roblox</button>
+    <button class="cat-tab">⚔️ Mobile Legends</button>
+    <button class="cat-tab">🔫 PUBG</button>
+    <button class="cat-tab">🌟 Lainnya</button>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Roblox Fish It -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #1a3a5c 0%, #0d1f3c 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="fishGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#00a8ff;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#0d1f3c;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#fishGrad)"/>
+          <circle cx="80" cy="130" r="60" fill="rgba(0,168,255,0.08)"/>
+          <circle cx="320" cy="30" r="80" fill="rgba(0,168,255,0.05)"/>
+          <text x="30" y="50" fill="rgba(0,168,255,0.2)" font-size="100" font-family="monospace">🌊</text>
+        </svg>
+        <span class="card-icon">🎣</span>
+        <span class="card-badge gold">HOT</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">ROBLOX</div>
+        <div class="card-name">Fish It! Premium Account</div>
+        <div class="card-desc">Akun Roblox Fish It dengan rod langka, bait eksklusif, dan ribuan fish points siap pakai.</div>
+        <div class="card-features">
+          <span class="feature-tag">Legendary Rod</span>
+          <span class="feature-tag">10K Fish Points</span>
+          <span class="feature-tag">Rare Baits</span>
+          <span class="feature-tag">Garansi</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 35K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Fish It!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roblox Blox Fruits -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #2d1b00 0%, #1a0d00 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="bfGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#ff6b00;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#1a0d00;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#bfGrad)"/>
+          <text x="280" y="130" fill="rgba(255,107,0,0.15)" font-size="120" font-family="monospace">🌊</text>
+        </svg>
+        <span class="card-icon">🍊</span>
+        <span class="card-badge">SALE</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">ROBLOX</div>
+        <div class="card-name">Blox Fruits High Level</div>
+        <div class="card-desc">Akun Blox Fruits level tinggi dengan Mythical Fruit, Race V4, dan beli sudah max stats.</div>
+        <div class="card-features">
+          <span class="feature-tag">Lv 2400+</span>
+          <span class="feature-tag">Mythical Fruit</span>
+          <span class="feature-tag">Race V4</span>
+          <span class="feature-tag">Verified</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 50K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Blox Fruits!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roblox Adopt Me -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #1a0d2e 0%, #0d0618 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="amGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#c84fff;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#0d0618;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#amGrad)"/>
+          <circle cx="200" cy="80" r="100" fill="rgba(200,79,255,0.06)"/>
+        </svg>
+        <span class="card-icon">🐾</span>
+        <span class="card-badge green">BARU</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">ROBLOX</div>
+        <div class="card-name">Adopt Me! Pet Lengkap</div>
+        <div class="card-desc">Akun Adopt Me penuh pet langka termasuk Neon Legendary, Shadow Dragon, dan banyak lagi!</div>
+        <div class="card-features">
+          <span class="feature-tag">Shadow Dragon</span>
+          <span class="feature-tag">Neon Pets</span>
+          <span class="feature-tag">Full Items</span>
+          <span class="feature-tag">Safe</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 40K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Adopt Me!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ML Diamond -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #001a3a 0%, #000d1f 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="mlGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#00c4ff;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#000d1f;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#mlGrad)"/>
+          <polygon points="200,20 240,80 200,140 160,80" fill="rgba(0,196,255,0.08)"/>
+          <polygon points="200,30 230,80 200,130 170,80" fill="rgba(0,196,255,0.05)"/>
+        </svg>
+        <span class="card-icon">💎</span>
+        <span class="card-badge gold">POPULER</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">MOBILE LEGENDS</div>
+        <div class="card-name">Diamond ML Murah</div>
+        <div class="card-desc">Top up Diamond Mobile Legends harga grosir! Proses instan langsung ke ID kamu.</div>
+        <div class="card-features">
+          <span class="feature-tag">86–20.000 DM</span>
+          <span class="feature-tag">Instan</span>
+          <span class="feature-tag">Anti Banned</span>
+          <span class="feature-tag">Resmi</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 15K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Diamond ML!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ML Akun -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #1f0a00 0%, #100500 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="mlAccGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#ff4500;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#100500;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#mlAccGrad)"/>
+          <circle cx="80" cy="80" r="60" fill="rgba(255,69,0,0.06)"/>
+          <circle cx="320" cy="80" r="80" fill="rgba(255,69,0,0.04)"/>
+        </svg>
+        <span class="card-icon">⚔️</span>
+        <span class="card-badge">MYTHIC</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">MOBILE LEGENDS</div>
+        <div class="card-name">Akun ML Mythic Glory</div>
+        <div class="card-desc">Akun Mobile Legends rank Mythic Glory dengan koleksi skin Epic & Legend lengkap.</div>
+        <div class="card-features">
+          <span class="feature-tag">Mythic Glory</span>
+          <span class="feature-tag">50+ Hero</span>
+          <span class="feature-tag">Epic Skins</span>
+          <span class="feature-tag">Garansi</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 80K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Akun ML!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBG -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #1a1200 0%, #0d0900 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="pubgGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#f5a623;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#0d0900;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#pubgGrad)"/>
+          <rect x="150" y="30" width="100" height="100" rx="4" fill="rgba(245,166,35,0.05)" transform="rotate(15 200 80)"/>
+        </svg>
+        <span class="card-icon">🔫</span>
+        <span class="card-badge gold">TOP SELLER</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">PUBG MOBILE</div>
+        <div class="card-name">UC PUBG Murah</div>
+        <div class="card-desc">Top up UC PUBG Mobile dengan harga paling kompetitif. Proses kilat, aman dan terpercaya!</div>
+        <div class="card-features">
+          <span class="feature-tag">60–13.200 UC</span>
+          <span class="feature-tag">Kilat</span>
+          <span class="feature-tag">Aman</span>
+          <span class="feature-tag">24 Jam</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 20K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('UC PUBG!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBG Akun -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #001a0d 0%, #000d06 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="pubgAccGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#00ff7f;stop-opacity:0.2"/>
+              <stop offset="100%" style="stop-color:#000d06;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#pubgAccGrad)"/>
+          <circle cx="200" cy="80" r="70" fill="rgba(0,255,127,0.05)" stroke="rgba(0,255,127,0.1)" stroke-width="1"/>
+        </svg>
+        <span class="card-icon">🏆</span>
+        <span class="card-badge green">CONQUEROR</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">PUBG MOBILE</div>
+        <div class="card-name">Akun PUBG Conqueror</div>
+        <div class="card-desc">Akun PUBG Mobile rank Conqueror dengan full gun skin, set outfit legendaris, dan Classic Crate terbuka.</div>
+        <div class="card-features">
+          <span class="feature-tag">Conqueror</span>
+          <span class="feature-tag">Gun Skins</span>
+          <span class="feature-tag">Outfits</span>
+          <span class="feature-tag">BP Banyak</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 120K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Akun PUBG!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Free Fire -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #1a000d 0%, #0d0006 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="ffGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#ff0050;stop-opacity:0.25"/>
+              <stop offset="100%" style="stop-color:#0d0006;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#ffGrad)"/>
+        </svg>
+        <span class="card-icon">🔥</span>
+        <span class="card-badge">BONUS</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">FREE FIRE</div>
+        <div class="card-name">Diamond Free Fire</div>
+        <div class="card-desc">Top up Diamond Free Fire harga terjangkau! Semua nominal tersedia, pengiriman instant.</div>
+        <div class="card-features">
+          <span class="feature-tag">50–20.000 DM</span>
+          <span class="feature-tag">Instant</span>
+          <span class="feature-tag">Bonus Item</span>
+          <span class="feature-tag">Terpercaya</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 12K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Diamond FF!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Genshin -->
+    <div class="product-card reveal">
+      <div class="card-game-banner" style="background: linear-gradient(135deg, #0a0a2e 0%, #05051a 100%);">
+        <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="genGrad" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:0.25"/>
+              <stop offset="100%" style="stop-color:#05051a;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="160" fill="url(#genGrad)"/>
+          <polygon points="200,20 220,70 270,70 230,100 245,150 200,120 155,150 170,100 130,70 180,70" fill="rgba(167,139,250,0.1)"/>
+        </svg>
+        <span class="card-icon">⭐</span>
+        <span class="card-badge gold">AR 55+</span>
+      </div>
+      <div class="card-body">
+        <div class="card-game-tag">GENSHIN IMPACT</div>
+        <div class="card-name">Genshin Starter Account</div>
+        <div class="card-desc">Akun Genshin Impact AR 55+ dengan 5-star character, primogems melimpah, dan constellations.</div>
+        <div class="card-features">
+          <span class="feature-tag">AR 55+</span>
+          <span class="feature-tag">5-Star Chars</span>
+          <span class="feature-tag">1000+ Primos</span>
+          <span class="feature-tag">Garansi</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-label">Mulai dari</span>
+            <span class="price-value">Rp 65K</span>
+          </div>
+          <button class="card-buy-btn" onclick="showToast('Genshin!')">ORDER ›</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="kenapa">
+  <div class="section-header reveal">
+    <div class="section-tag">// KENAPA RAXXSTORE?</div>
+    <h2 class="section-title">KEUNGGULAN <span>KAMI</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">⚡</span>
+      <div class="why-title">PENGIRIMAN KILAT</div>
+      <div class="why-desc">Proses order selesai dalam hitungan menit. Akun atau item langsung dikirim ke kamu setelah pembayaran dikonfirmasi.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🛡️</span>
+      <div class="why-title">100% AMAN & GARANSI</div>
+      <div class="why-desc">Semua akun sudah melalui verifikasi keamanan. Garansi penuh jika terjadi masalah setelah pembelian.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💰</span>
+      <div class="why-title">HARGA TERBAIK</div>
+      <div class="why-desc">Harga kompetitif dan terjangkau. Kami jamin harga terbaik di pasaran tanpa mengorbankan kualitas produk.</div>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🕐</span>
+      <div class="why-title">SUPPORT 24/7</div>
+      <div class="why-desc">Tim kami siap melayani kamu kapan saja, 7 hari seminggu. Ada masalah? Langsung hubungi kami via WhatsApp.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="cara-order">
+  <div class="section-header reveal">
+    <div class="section-tag">// PANDUAN ORDER</div>
+    <h2 class="section-title">CARA <span>ORDER</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="steps-wrap">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">PILIH PRODUK</div>
+        <div class="step-desc">Browse katalog produk kami dan pilih akun atau item game yang kamu inginkan. Lihat detail dan spesifikasi lengkapnya.</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">HUBUNGI KAMI</div>
+        <div class="step-desc">Klik tombol ORDER atau langsung hubungi kami via WhatsApp. Sebutkan produk yang dipilih dan informasi akun kamu.</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">LAKUKAN PEMBAYARAN</div>
+        <div class="step-desc">Kami menerima transfer bank, GoPay, OVO, Dana, dan QRIS. Pembayaran dikonfirmasi otomatis dalam 1-2 menit.</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">TERIMA PRODUK</div>
+        <div class="step-desc">Akun atau item langsung dikirim setelah pembayaran terverifikasi. Enjoy gaming tanpa batas! 🎮</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimoni" style="background: var(--dark-panel); border-top: 1px solid var(--border-glow);">
+  <div class="section-header reveal">
+    <div class="section-tag">// REVIEW PELANGGAN</div>
+    <h2 class="section-title">KATA <span>MEREKA</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Beli akun Blox Fruits di sini, langsung dapet yang sesuai deskripsi. Proses cepet banget, ga nyampe 10 menit udah jadi. Recommended banget!"</div>
+      <div class="testi-author">
+        <div class="author-avatar">RP</div>
+        <div class="author-info">
+          <strong>RIZKY_PRO</strong>
+          <span>Blox Fruits • Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Diamond ML paling murah emang di sini. Udah top up 5 kali, ga pernah ada masalah. Proses instan, admin responsif. Top deh Raxxstore!"</div>
+      <div class="testi-author">
+        <div class="author-avatar">AN</div>
+        <div class="author-info">
+          <strong>ANDRA_N</strong>
+          <span>Diamond ML • Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"UC PUBG-nya muraaah banget!! Dapet bonus juga. Adminnya ramah dan fast respon. Bakal balik lagi pasti. Raxxstore the best lah!"</div>
+      <div class="testi-author">
+        <div class="author-avatar">SF</div>
+        <div class="author-info">
+          <strong>SITI_FF</strong>
+          <span>UC PUBG • Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Beli akun Genshin AR 60+ dengan karakter 5-star banyak. Harganya worth it banget! Langsung bisa main tanpa grind panjang. Makasih Raxxstore!"</div>
+      <div class="testi-author">
+        <div class="author-avatar">DK</div>
+        <div class="author-info">
+          <strong>DIKA_GI</strong>
+          <span>Genshin Impact • Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Akun Fish It!-nya mantap jiwa! Semua rod legendary ada, ikan langka gampang dapet. Sumpah worth it harganya. Lanjut order lagi!"</div>
+      <div class="testi-author">
+        <div class="author-avatar">FN</div>
+        <div class="author-info">
+          <strong>FAHRI_N</strong>
+          <span>Roblox Fish It • Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★☆</div>
+      <div class="testi-text">"Pelayanannya oke, produknya sesuai. Sempet nunggu bentar waktu konfirmasi tapi overall memuaskan! Harga juga ga mahal. Nanti balik lagi."</div>
+      <div class="testi-author">
+        <div class="author-avatar">MR</div>
+        <div class="author-info">
+          <strong>MIA_R</strong>
+          <span>Adopt Me! • Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag">// HUBUNGI KAMI SEKARANG</div>
+  <h2 class="cta-title">SIAP UNTUK <span>UPGRADE</span> GAMING MU?</h2>
+  <p class="cta-sub">Chat kami langsung via WhatsApp — respon cepat, harga terbaik!</p>
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+    <a href="https://wa.me/6282132560647" class="wa-btn">
+      <span class="wa-icon">💬</span>
+      WA 1 — 0821-3256-0647
+    </a>
+    <a href="https://wa.me/6285133269502" class="wa-btn">
+      <span class="wa-icon">💬</span>
+      WA 2 — 0851-3326-9502
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">RAXXSTORE</div>
+      <p class="footer-desc">Platform jual beli akun game terpercaya di Indonesia. Harga terbaik, proses cepat, garansi penuh. Gaming lebih seru bareng Raxxstore!</p>
+    </div>
+    <div>
+      <div class="footer-heading">MENU</div>
+      <ul class="footer-links">
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#kenapa">Keunggulan</a></li>
+        <li><a href="#cara-order">Cara Order</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">GAME</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/6282132560647">WA 1: 0821-3256-0647</a></li>
+        <li><a href="https://wa.me/6285133269502">WA 2: 0851-3326-9502</a></li>
+        <li><a href="#">Roblox</a></li>
+        <li><a href="#">Mobile Legends</a></li>
+        <li><a href="#">PUBG Mobile</a></li>
+        <li><a href="#">Free Fire</a></li>
+        <li><a href="#">Genshin Impact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>RAXXSTORE</span> — ALL RIGHTS RESERVED</div>
+    <div class="social-links">
+      <a href="#" class="social-link">📸</a>
+      <a href="#" class="social-link">🐦</a>
+      <a href="#" class="social-link">💬</a>
+      <a href="#" class="social-link">🎮</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('button, a, .product-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+      ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.opacity = '0.6';
+    });
+  });
+
+  // Toast notification
+  function showToast(product = 'Produk ini') {
+    const existing = document.querySelector('.toast');
+    if (existing) existing.remove();
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = `✅ Menghubungi admin untuk ${product}...`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+    // Simulate WA redirect
+    setTimeout(() => {
+      window.open('https://wa.me/6282132560647', '_blank');
+    }, 500);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.classList.add('visible');
+        }, i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Floating icons
+  const icons = ['🎮','🕹️','⚔️','🏆','🎯','💥','🌟','🎪','🔥','💎','⚡','🛡️'];
+  const container = document.getElementById('floatingIcons');
+  setInterval(() => {
+    const icon = document.createElement('div');
+    icon.className = 'float-icon';
+    icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+    icon.style.left = Math.random() * 100 + '%';
+    icon.style.animationDuration = (12 + Math.random() * 10) + 's';
+    icon.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+    container.appendChild(icon);
+    setTimeout(() => icon.remove(), 25000);
+  }, 2000);
+
+  // Category tabs
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Show welcome toast on load
+  setTimeout(() => {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = '👾 Selamat datang di RAXXSTORE!';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }, 1500);
+</script>
+</body>
+</html>
